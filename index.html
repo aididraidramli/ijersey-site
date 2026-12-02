@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iJersey — Premium Custom Sportswear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a; --black2:#141414; --red:#e30613; --white:#ffffff; --gray:#8a8a8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black); color:var(--white); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif; text-transform:uppercase;}
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:rgba(10,10,10,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav .logo-wrap{display:flex;align-items:center;gap:10px;}
+  nav .logo-wrap img{height:34px;filter:invert(1);}
+  nav .logo-wrap span{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:2px;font-size:20px;}
+  nav .links{display:flex;gap:34px;}
+  nav .links a{color:var(--white);text-decoration:none;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.85;transition:opacity 0.2s, color 0.2s;}
+  nav .links a:hover{opacity:1;color:var(--red);}
+
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(227,6,19,0.15) 0%, transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 40px),
+      linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+  }
+  .hero-content{position:relative;z-index:2;padding:0 24px;}
+  .hero img.hero-logo{width:120px;filter:invert(1);margin-bottom:28px;opacity:0.95;}
+  .hero .eyebrow{letter-spacing:6px;font-size:13px;color:var(--red);text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+  .hero h1{font-size:clamp(42px,9vw,110px);font-weight:700;line-height:0.98;color:var(--white);}
+  .hero h1 span{color:var(--red);}
+  .hero .sub{margin-top:24px;font-size:17px;letter-spacing:1px;color:var(--gray);max-width:560px;margin-left:auto;margin-right:auto;}
+  .hero .cta{margin-top:42px;display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-block;padding:16px 38px;font-family:'Oswald',sans-serif;letter-spacing:2px;
+    font-size:14px;text-transform:uppercase;text-decoration:none;font-weight:600;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-primary{background:var(--red);color:var(--white);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(227,6,19,0.4);}
+  .btn-outline{border:1px solid rgba(255,255,255,0.4);color:var(--white);}
+  .btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px);}
+
+  section{padding:110px 24px;max-width:1200px;margin:0 auto;position:relative;}
+  .section-title{text-align:center;margin-bottom:60px;}
+  .section-title .eyebrow{letter-spacing:5px;font-size:12px;color:var(--red);text-transform:uppercase;font-weight:600;}
+  .section-title h2{font-size:clamp(30px,5vw,52px);font-weight:700;margin-top:10px;}
+  .section-title p{color:var(--gray);margin-top:16px;font-size:15px;max-width:520px;margin-left:auto;margin-right:auto;}
+
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .feature{background:var(--black2);border:1px solid rgba(255,255,255,0.08);padding:36px 26px;text-align:center;transition:border-color 0.3s, transform 0.3s;}
+  .feature:hover{border-color:var(--red);transform:translateY(-6px);}
+  .feature .icon{font-size:32px;margin-bottom:16px;}
+  .feature h3{font-size:16px;font-weight:600;margin-bottom:10px;letter-spacing:1px;}
+  .feature p{color:var(--gray);font-size:13.5px;line-height:1.6;}
+
+  .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .cat-card{
+    position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid rgba(255,255,255,0.08);
+    display:flex;align-items:flex-end;padding:26px;
+  }
+  .cat-card.c1{background:linear-gradient(160deg,#1a1a1a,#0a0a0a);}
+  .cat-card.c2{background:linear-gradient(160deg,#220608,#0a0a0a);}
+  .cat-card.c3{background:linear-gradient(160deg,#111,#000);}
+  .cat-card::before{
+    content:'';position:absolute;top:20px;right:20px;font-size:60px;opacity:0.08;
+  }
+  .cat-card h3{font-size:22px;font-weight:700;position:relative;z-index:2;}
+  .cat-card .tag{position:relative;z-index:2;color:var(--red);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;display:block;}
+
+  .custom-block{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .custom-block .visual{
+    aspect-ratio:1/1;background:var(--black2);border:1px solid rgba(255,255,255,0.08);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .custom-block .visual img{width:55%;filter:invert(1);opacity:0.9;}
+  .custom-block .visual::after{
+    content:'';position:absolute;inset:0;border:1px solid rgba(227,6,19,0.3);margin:18px;pointer-events:none;
+  }
+  .custom-block .text h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:22px;}
+  .custom-block .text p{color:var(--gray);margin-bottom:16px;line-height:1.8;font-size:15.5px;}
+  .custom-block ul{margin:24px 0;padding:0;list-style:none;}
+  .custom-block ul li{color:var(--white);font-size:14.5px;margin-bottom:12px;padding-left:24px;position:relative;}
+  .custom-block ul li::before{content:'—';position:absolute;left:0;color:var(--red);}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+  .stat-num{font-family:'Oswald',sans-serif;font-size:48px;font-weight:700;color:var(--red);}
+  .stat-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:8px;}
+
+  .cta-block{
+    text-align:center;background:linear-gradient(135deg,#1a0506,#0a0a0a);
+    border:1px solid rgba(227,6,19,0.25);padding:80px 30px;
+  }
+  .cta-block h2{font-size:clamp(28px,5vw,46px);font-weight:700;margin-bottom:18px;}
+  .cta-block p{color:var(--gray);margin-bottom:34px;font-size:15px;}
+
+  footer{text-align:center;padding:70px 24px 40px;border-top:1px solid rgba(255,255,255,0.08);}
+  footer img{height:40px;filter:invert(1);margin-bottom:18px;opacity:0.9;}
+  footer .contact{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+  footer .contact a{color:var(--white);text-decoration:none;font-size:14px;letter-spacing:1px;opacity:0.85;}
+  footer .contact a:hover{color:var(--red);opacity:1;}
+  footer .small{font-size:12px;color:var(--gray);letter-spacing:1px;}
+
+  @media(max-width:900px){
+    nav .links{display:none;}
+    .features{grid-template-columns:repeat(2,1fr);}
+    .categories{grid-template-columns:1fr;}
+    .custom-block{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    section{padding:80px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <img src="assets/logo.png" alt="iJersey">
+    <span>iJersey</span>
+  </div>
+  <div class="links">
+    <a href="#produk">Produk</a>
+    <a href="#custom">Custom</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#contact">Hubungi</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <img class="hero-logo" src="assets/logo.png" alt="iJersey">
+    <div class="eyebrow">Premium Custom Sportswear</div>
+    <h1>BUILT FOR<br><span>PERFORMANCE</span></h1>
+    <div class="sub">Jersey custom premium untuk pasukan, event, dan jenama hang. Reka bentuk sendiri, kualiti professional grade — siap dalam masa yang pantas.</div>
+    <div class="cta">
+      <a href="#custom" class="btn btn-primary">Mula Custom Design</a>
+      <a href="#produk" class="btn btn-outline">Tengok Produk</a>
+    </div>
+  </div>
+</div>
+
+<section id="produk">
+  <div class="section-title">
+    <div class="eyebrow">Kenapa iJersey</div>
+    <h2>Dibina Untuk Yang <span style="color:var(--red)">Serius</span></h2>
+    <p>Setiap jersey direka dengan fabrik performance grade, sublimation printing tahan lama, dan fit yang selesa untuk setiap jenis sukan.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">⚡</div>
+      <h3>Sublimation Print</h3>
+      <p>Warna tajam, tak luntur, tak retak walau basuh berkali-kali.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🧵</div>
+      <h3>Fabrik Breathable</h3>
+      <p>Dry-fit material, selesa walau latihan intensiti tinggi.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎨</div>
+      <h3>Design Sendiri</h3>
+      <p>Bebas custom logo, nama, nombor, warna pasukan hang.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🚚</div>
+      <h3>Siap Pantas</h3>
+      <p>Proses produksi cepat tanpa kompromi kualiti.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <div class="eyebrow">Koleksi</div>
+    <h2>Untuk Setiap <span style="color:var(--red)">Jenis Sukan</span></h2>
+  </div>
+  <div class="categories">
+    <div class="cat-card c1">
+      <div>
+        <h3>Jersi Bola Sepak</h3>
+        <span class="tag">Team &amp; Tournament</span>
+      </div>
+    </div>
+    <div class="cat-card c2">
+      <div>
+        <h3>Motorsport Jersey</h3>
+        <span class="tag">Racing Grade</span>
+      </div>
+    </div>
+    <div class="cat-card c3">
+      <div>
+        <h3>Cycling Jersey</h3>
+        <span class="tag">Aero Fit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="custom-block">
+    <div class="visual">
+      <img src="assets/logo.png" alt="iJersey">
+    </div>
+    <div class="text">
+      <div class="eyebrow" style="color:var(--red);letter-spacing:4px;font-size:12px;text-transform:uppercase;font-weight:600;margin-bottom:14px;">Custom Design</div>
+      <h2>Jersey Hang, <br>Reka Bentuk Hang</h2>
+      <p>Dari idea sampai siap produk — kami bantu hang bina identiti pasukan atau jenama melalui jersey custom yang betul-betul mencerminkan semangat hang.</p>
+      <ul>
+        <li>Design percuma untuk tempahan bulk</li>
+        <li>Pilihan warna &amp; fabrik pelbagai</li>
+        <li>Minimum order rendah untuk mula</li>
+        <li>Sokongan penuh dari design sampai hantar</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Hubungi Untuk Quote</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="stats">
+    <div><div class="stat-num">500+</div><div class="stat-label">Jersey Dihantar</div></div>
+    <div><div class="stat-num">50+</div><div class="stat-label">Pasukan Dipercayai</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Sublimation Print</div></div>
+    <div><div class="stat-num">24/7</div><div class="stat-label">Khidmat Pelanggan</div></div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="cta-block">
+    <h2>Sedia Untuk Tampil <span style="color:var(--red)">Beda?</span></h2>
+    <p>Hubungi iJersey sekarang untuk mula reka bentuk jersey custom pasukan atau jenama hang.</p>
+    <a href="#contact" class="btn btn-primary">Dapatkan Sebut Harga</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <img src="assets/logo.png" alt="iJersey">
+  <div class="contact">
+    <a href="tel:0194425016">📞 019-442 5016</a>
+    <a href="https://instagram.com/arprint_my" target="_blank">📷 @arprint_my</a>
+  </div>
+  <div class="small">iJERSEY &nbsp;·&nbsp; PREMIUM CUSTOM SPORTSWEAR &nbsp;·&nbsp; MALAYSIA</div>
+</footer>
+
+</body>
+</html>
